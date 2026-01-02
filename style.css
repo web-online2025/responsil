@@ -1,0 +1,195 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*Al usar box-sizing: border-box, le dices al navegador: "Haz que el ancho que yo defina incluya el padding y el borde"*/
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: #000;
+    background-color: #fff;
+}
+
+/* CONTENEDOR FLUIDO */
+.container {
+    width: 100%;
+    max-width: 1840px; /* Ancho máximo para pantallas muy grandes */
+    margin: 0 auto;
+    padding: 0 5%; /* Espacio a los lados que escala */
+}
+
+/* NAVEGACIÓN */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    margin-left: 1.5rem;
+}
+
+/* HERO SECTION - MOBILE FIRST */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Una columna en móvil */
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+
+
+/* PRICING SECTION - MOBILE FIRST */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Una columna en móvil */
+    gap: 1.5rem;
+    padding-bottom: 5rem;
+}
+
+/* CARDS */
+.card {
+    border: 1px solid #eee;
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 1.5rem 0;
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #888;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.features li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+}
+
+.features li::before {
+    content: "✓";
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* BOTONES */
+a {
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.btn-black {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+.btn-black:hover { background: #333; }
+
+.btn-outline {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #000;
+}
+
+.btn-outline:hover { background: #f9f9f9; }
+
+/* ------------------------------------------- */
+/* AJUSTES PARA PC (DESKTOP)                   */
+/* ------------------------------------------- */
+@media (min-width: 1024px) {
+    
+    /* El Hero se vuelve 2 columnas y ocupa más alto */
+    .hero-grid {
+        grid-template-columns: 1.2fr 1fr; 
+        align-items: center;
+        min-height: 70vh; /* Para que cubra la pantalla */
+        gap: 5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem; /* Texto más grande en PC */
+    }
+
+    .btn-hero {
+        width: auto;
+        padding: 1rem 3rem;
+    }
+
+    /* Los Planes se vuelven 3 columnas */
+    .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .hero-image img {
+        height: 600px; /* Imagen más imponente */
+    }
+}
